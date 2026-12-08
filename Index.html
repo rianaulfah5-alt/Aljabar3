@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Matematika Kelas 7 - Bentuk Aljabar | Bu Riana Ulfah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: {
+                            yellow: '#fbbf24',
+                            orange: '#f97316',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            user-select: none; /* Mencegah seleksi teks tidak sengaja saat menyentuh layar PID */
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        input, textarea {
+            user-select: text;
+        }
+        /* Animasi lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Tombol Tactile 3D untuk PID Touchscreen */
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .math-font {
+            font-family: 'Times New Roman', Georgia, serif;
+            font-style: italic;
+        }
+        /* Print helper untuk refleksi/nilai */
+        @media print {
+            body * { visibility: hidden; }
+            #printable-area, #printable-area * { visibility: visible; }
+            #printable-area { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ==================== MODAL LOGIN SISWA ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-indigo-950/80 backdrop-blur-md p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-4 border-indigo-400 animate-pop relative overflow-hidden">
+            <!-- Dekorasi sudut -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-300 rounded-full opacity-40"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-cyan-300 rounded-full opacity-40"></div>
+
+            <div class="relative z-10 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-4xl shadow-lg mb-4 animate-float">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 font-bold text-xs rounded-full uppercase tracking-wider mb-2">
+                    Matematika Kelas VII • Semester 1
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-1">Eksplorasi Bentuk Aljabar</h1>
+                <p class="text-slate-500 text-sm mb-6">Bersama Ibu <strong class="text-indigo-600">Riana Ulfah, S.Pd.</strong></p>
+
+                <form id="login-form" class="space-y-4 text-left">
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-user-graduate text-indigo-500 mr-1"></i> Nama Lengkap Siswa
+                        </label>
+                        <input type="text" id="student-name" required placeholder="Contoh: Ahmad Rizky"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base font-semibold transition">
+                    </div>
+
+                    <div>
+                        <label for="student-absen" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-list-ol text-indigo-500 mr-1"></i> Nomor Absen
+                        </label>
+                        <input type="number" id="student-absen" required min="1" max="50" placeholder="Contoh: 12"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base font-semibold transition">
+                    </div>
+
+                    <div id="login-error" class="hidden text-rose-600 text-sm font-bold bg-rose-50 p-3 rounded-xl border border-rose-200">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Mohon isi Nama Lengkap dan Nomor Absen terlebih dahulu!
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 mt-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-display text-lg font-bold rounded-2xl btn-3d flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Mulai Belajar</span>
+                        <i class="fa-solid fa-rocket"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR UTAMA ==================== -->
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-40 border-b-2 border-indigo-100">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-indigo-950 leading-tight">MPI Aljabar Kelas 7</h1>
+                    <p class="text-xs text-slate-500 font-semibold hidden sm:block">Guru: Riana Ulfah, S.Pd.</p>
+                </div>
+            </div>
+
+            <!-- Profil Siswa Aktif & Kontrol Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Tombol Suara -->
+                <button id="btn-sound" onclick="toggleSound()" title="Suara Efek"
+                    class="w-11 h-11 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-lg transition cursor-pointer">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- Kartu Siswa -->
+                <div class="flex items-center gap-2.5 bg-indigo-50 border-2 border-indigo-200 px-3 py-1.5 rounded-2xl">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm" id="header-absen">
+                        00
+                    </div>
+                    <div class="leading-tight max-w-[120px] sm:max-w-[180px] truncate">
+                        <p class="text-[10px] uppercase font-bold text-indigo-400">Siswa Aktif</p>
+                        <p class="text-xs sm:text-sm font-extrabold text-indigo-950 truncate" id="header-name">Tamu</p>
+                    </div>
+                    <button onclick="openLogoutConfirm()" title="Ganti Siswa / Keluar"
+                        class="ml-1 w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-500 hover:text-white text-rose-600 flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Ramah Sentuh PID -->
+        <nav class="bg-indigo-600 text-white shadow-inner overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 flex items-center justify-start md:justify-center gap-1.5 sm:gap-3 py-2 min-w-max">
+                <button onclick="switchTab('identitas')" id="nav-identitas"
+                    class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer bg-white text-indigo-700 shadow">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Identitas</span>
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi"
+                    class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer hover:bg-indigo-500 text-indigo-100">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Materi Aljabar</span>
+                </button>
+                <button onclick="switchTab('game')" id="nav-game"
+                    class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer hover:bg-indigo-500 text-indigo-100">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Game Edukasi</span>
+                </button>
+                <button onclick="switchTab('latihan')" id="nav-latihan"
+                    class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer hover:bg-indigo-500 text-indigo-100">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Soal Latihan</span>
+                </button>
+                <button onclick="switchTab('refleksi')" id="nav-refleksi"
+                    class="nav-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition cursor-pointer hover:bg-indigo-500 text-indigo-100">
+                    <i class="fa-solid fa-face-smile-beam"></i>
+                    <span>Refleksi</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA (SPA SECTIONS) ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- =====================================================================
+             1. HALAMAN IDENTITAS
+        ===================================================================== -->
+        <section id="sec-identitas" class="tab-section animate-pop space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute right-4 bottom-0 text-white/10 text-9xl pointer-events-none">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3.5 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs sm:text-sm font-bold mb-3">
+                        <i class="fa-solid fa-sparkles mr-1 text-amber-300"></i> Media Pembelajaran Interaktif (MPI)
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold mb-3 leading-tight">
+                        Selamat Datang, <span id="welcome-student-name" class="text-amber-300 underline decoration-wavy">Siswa Hebat</span>!
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-lg leading-relaxed mb-6">
+                        Mari menjelajahi dunia <strong>Bentuk Aljabar</strong> dengan cara yang seru, visual, dan interaktif. Kamu bisa belajar konsep, bermain duel aljabar di papan interaktif, hingga menguji kemampuanmu!
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-indigo-950 font-display font-bold rounded-2xl btn-3d flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-play"></i> Mulai Belajar Materi
+                        </button>
+                        <button onclick="switchTab('game')" class="px-6 py-3.5 bg-white/20 hover:bg-white/30 text-white font-display font-bold rounded-2xl backdrop-blur-sm border border-white/30 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-gamepad"></i> Langsung Main Game
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Identitas Pengampu & Info Mapel -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Profil Guru -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-500 to-indigo-600 p-1 shadow-lg mb-4">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-4xl text-indigo-600">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-pink-100 text-pink-700 text-xs font-extrabold rounded-full mb-2">Guru Pengampu</span>
+                    <h3 class="text-xl font-bold text-slate-800">Riana Ulfah, S.Pd.</h3>
+                    <p class="text-slate-500 font-semibold text-sm mb-4">Guru Mata Pelajaran Matematika</p>
+                    <div class="w-full pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-left text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-xl">
+                            <span class="text-slate-400 block">Jenjang</span>
+                            <strong class="text-slate-700">SMP / MTs</strong>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-xl">
+                            <span class="text-slate-400 block">Kelas / Smt</span>
+                            <strong class="text-slate-700">VII / Semester 1</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informasi Mata Pelajaran & Tujuan Pembelajaran -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Informasi Pembelajaran</h3>
+                                <p class="text-xs text-slate-500 font-semibold">Capaian & Tujuan Pembelajaran Materi Bentuk Aljabar</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                                <p class="text-xs font-bold text-indigo-500 uppercase">Mata Pelajaran</p>
+                                <p class="text-base font-extrabold text-indigo-950">Matematika</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-100">
+                                <p class="text-xs font-bold text-purple-500 uppercase">Materi Pokok</p>
+                                <p class="text-base font-extrabold text-purple-950">Bentuk Aljabar & Operasinya</p>
+                            </div>
+                        </div>
+
+                        <h4 class="font-bold text-slate-700 text-sm mb-2">Setelah menggunakan MPI ini, siswa diharapkan mampu:</h4>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                                <span>Mengenal unsur-unsur bentuk aljabar (<strong>variabel, koefisien, konstanta, dan suku</strong>) dari masalah kontekstual.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                                <span>Membedakan <strong>suku sejenis</strong> dan <strong>suku tidak sejenis</strong> dengan tepat.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                                <span>Menyelesaikan operasi <strong>penjumlahan, pengurangan, perkalian, dan pembagian</strong> bentuk aljabar.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panduan Singkat Ikon -->
+                    <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
+                        <div class="p-2 rounded-xl bg-blue-50 text-blue-700"><i class="fa-solid fa-book-open mr-1"></i> 1. Pahami Materi</div>
+                        <div class="p-2 rounded-xl bg-amber-50 text-amber-700"><i class="fa-solid fa-gamepad mr-1"></i> 2. Main Game PID</div>
+                        <div class="p-2 rounded-xl bg-emerald-50 text-emerald-700"><i class="fa-solid fa-pen-to-square mr-1"></i> 3. Kerjakan Soal</div>
+                        <div class="p-2 rounded-xl bg-pink-50 text-pink-700"><i class="fa-solid fa-face-smile mr-1"></i> 4. Isi Refleksi</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. HALAMAN MATERI INTERAKTIF
+        ===================================================================== -->
+        <section id="sec-materi" class="tab-section hidden animate-pop space-y-6">
+            <!-- Sub-menu Materi -->
+            <div class="bg-white p-3 rounded-3xl shadow-sm border-2 border-indigo-100 flex flex-wrap gap-2 justify-center">
+                <button onclick="switchMateriSub(1)" id="msub-1" class="msub-btn px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-indigo-600 text-white shadow transition cursor-pointer">
+                    1. Mengenal Bentuk Aljabar
+                </button>
+                <button onclick="switchMateriSub(2)" id="msub-2" class="msub-btn px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-indigo-50 transition cursor-pointer">
+                    2. Suku Sejenis & Tidak Sejenis
+                </button>
+                <button onclick="switchMateriSub(3)" id="msub-3" class="msub-btn px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-100 text-slate-700 hover:bg-indigo-50 transition cursor-pointer">
+                    3. Operasi Hitung Aljabar
+                </button>
+            </div>
+
+            <!-- SUB-MATERI 1: PENGENALAN & UNSUR ALJABAR -->
+            <div id="materi-content-1" class="materi-sub space-y-6">
+                <!-- Ilustrasi Kontekstual Interaktif -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100">
+                    <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">
+                        <i class="fa-solid fa-box-open text-amber-500 mr-2"></i> Dari Benda Nyata ke Bentuk Aljabar
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base mb-5">
+                        Sentuh tombol tambah/kurang di bawah untuk melihat bagaimana jumlah kotak apel dan apel satuan ditulis dalam bentuk aljabar!
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-3xl border-2 border-amber-200">
+                        <!-- Kontrol & Visual Benda -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-2xl shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-800">Kotak Apel (<span class="math-font font-bold text-indigo-600">x</span>)</p>
+                                    <p class="text-xs text-slate-500">Isi tiap kotak belum diketahui</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button onclick="updateVisualAljabar('box', -1)" class="w-11 h-11 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xl cursor-pointer">-</button>
+                                    <span id="vis-box-count" class="text-2xl font-extrabold w-8 text-center text-indigo-700">2</span>
+                                    <button onclick="updateVisualAljabar('box', 1)" class="w-11 h-11 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold text-xl cursor-pointer">+</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-2xl shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-800">Apel Lepas (Satuan)</p>
+                                    <p class="text-xs text-slate-500">Jumlah apel di luar kotak</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button onclick="updateVisualAljabar('apple', -1)" class="w-11 h-11 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xl cursor-pointer">-</button>
+                                    <span id="vis-apple-count" class="text-2xl font-extrabold w-8 text-center text-rose-600">3</span>
+                                    <button onclick="updateVisualAljabar('apple', 1)" class="w-11 h-11 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold text-xl cursor-pointer">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Area Gambar Visual -->
+                            <div id="vis-canvas-items" class="min-h-[90px] bg-white/80 rounded-2xl p-4 flex flex-wrap items-center gap-3 border border-amber-200">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+
+                        <!-- Hasil Bentuk Aljabar -->
+                        <div class="bg-white rounded-3xl p-6 text-center shadow-md border-2 border-indigo-200">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">Bentuk Aljabarnya Adalah</span>
+                            <div id="vis-algebra-expr" class="text-4xl sm:text-5xl font-extrabold text-indigo-700 my-4 tracking-wide">
+                                2<span class="math-font">x</span> + 3
+                            </div>
+                            <p id="vis-algebra-desc" class="text-sm text-slate-600 bg-indigo-50 p-3 rounded-xl">
+                                Artinya: <strong>2</strong> kotak berisi <em>x</em> apel ditambah <strong>3</strong> buah apel satuan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bedah Unsur Bentuk Aljabar (Interaktif Klik) -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100">
+                    <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">
+                        <i class="fa-solid fa-magnifying-glass text-indigo-600 mr-2"></i> Bedah Unsur-Unsur Bentuk Aljabar
+                    </h3>
+                    <p class="text-slate-600 text-sm mb-6">Sentuh bagian-bagian pada bentuk aljabar di bawah ini untuk melihat penjelasannya!</p>
+
+                    <!-- Ekspresi Interaktif -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-inner mb-6 text-3xl sm:text-5xl font-extrabold">
+                        <button onclick="showUnsurDetail('koefisien')" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition transform hover:scale-105 cursor-pointer shadow-lg">
+                            5
+                        </button>
+                        <button onclick="showUnsurDetail('variabel')" class="px-4 py-3 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 math-font transition transform hover:scale-105 cursor-pointer shadow-lg">
+                            x
+                        </button>
+                        <span class="text-slate-400">+</span>
+                        <button onclick="showUnsurDetail('konstanta')" class="px-4 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition transform hover:scale-105 cursor-pointer shadow-lg">
+                            7
+                        </button>
+                    </div>
+
+                    <!-- Tombol Pilihan Unsur -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <button onclick="showUnsurDetail('koefisien')" class="p-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm cursor-pointer border-2 border-amber-300">
+                            1. Koefisien (5)
+                        </button>
+                        <button onclick="showUnsurDetail('variabel')" class="p-3 rounded-2xl bg-cyan-100 hover:bg-cyan-200 text-cyan-900 font-bold text-sm cursor-pointer border-2 border-cyan-300">
+                            2. Variabel (x)
+                        </button>
+                        <button onclick="showUnsurDetail('konstanta')" class="p-3 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-sm cursor-pointer border-2 border-emerald-300">
+                            3. Konstanta (7)
+                        </button>
+                        <button onclick="showUnsurDetail('suku')" class="p-3 rounded-2xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-sm cursor-pointer border-2 border-purple-300">
+                            4. Suku (5x dan 7)
+                        </button>
+                    </div>
+
+                    <!-- Kotak Penjelasan Dinamis -->
+                    <div id="unsur-detail-box" class="p-5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-slate-800">
+                        <h4 class="font-bold text-lg text-indigo-700 mb-1">💡 Klik salah satu angka/huruf di atas!</h4>
+                        <p class="text-sm text-slate-600">Kamu akan melihat definisi lengkap dari Koefisien, Variabel, Konstanta, dan Suku.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MATERI 2: SUKU SEJENIS & TIDAK SEJENIS -->
+            <div id="materi-content-2" class="materi-sub hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100">
+                    <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">
+                        <i class="fa-solid fa-layer-group text-purple-600 mr-2"></i> Suku Sejenis vs Suku Tidak Sejenis
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                            <h4 class="font-bold text-emerald-800 text-lg mb-2"><i class="fa-solid fa-check-circle mr-1"></i> Suku Sejenis</h4>
+                            <p class="text-sm text-slate-700 mb-3">Suku-suku yang memiliki <strong>variabel yang sama</strong> dan <strong>pangkat variabel yang sama persis</strong>.</p>
+                            <div class="bg-white p-3 rounded-xl text-sm font-bold text-emerald-700">
+                                Contoh: <span class="math-font">3x</span> dan <span class="math-font">-5x</span> &nbsp;|&nbsp; <span class="math-font">2y²</span> dan <span class="math-font">7y²</span>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-rose-50 border-2 border-rose-200">
+                            <h4 class="font-bold text-rose-800 text-lg mb-2"><i class="fa-solid fa-circle-xmark mr-1"></i> Suku Tidak Sejenis</h4>
+                            <p class="text-sm text-slate-700 mb-3">Suku-suku yang memiliki <strong>variabel berbeda</strong> atau <strong>pangkat variabel berbeda</strong>.</p>
+                            <div class="bg-white p-3 rounded-xl text-sm font-bold text-rose-700">
+                                Contoh: <span class="math-font">4x</span> dan <span class="math-font">4y</span> &nbsp;|&nbsp; <span class="math-font">3x</span> dan <span class="math-font">3x²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulasi Kelompokkan Suku Sejenis -->
+                    <div class="bg-indigo-50 p-5 rounded-3xl border-2 border-indigo-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="font-bold text-indigo-950 text-base sm:text-lg">
+                                🧪 Lab Mini: Sentuh semua suku yang SEJENIS dengan <span class="px-3 py-1 bg-indigo-600 text-white rounded-xl math-font font-bold text-xl ml-1">4x</span>
+                            </h4>
+                            <button onclick="resetLabSuku()" class="px-3 py-1.5 bg-white text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Reset
+                            </button>
+                        </div>
+                        <div id="lab-suku-container" class="flex flex-wrap gap-3 my-4">
+                            <!-- Diisi JS -->
+                        </div>
+                        <p id="lab-suku-feedback" class="text-sm font-bold text-indigo-800 min-h-[24px]"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MATERI 3: OPERASI HITUNG BENTUK ALJABAR -->
+            <div id="materi-content-3" class="materi-sub hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Penjumlahan & Pengurangan -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-extrabold rounded-full">Aturan 1</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-2">Penjumlahan & Pengurangan</h3>
+                        <p class="text-sm text-slate-600 mb-4">Hanya <strong>suku-suku sejenis</strong> yang dapat dijumlahkan atau dikurangkan dengan cara menjumlahkan/mengurangkan koefisiennya.</p>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-sm">
+                            <p class="font-bold text-indigo-700">Contoh Langkah demi Langkah:</p>
+                            <p>Sederhanakan: <span class="font-bold math-font">(3x + 5) + (2x - 2)</span></p>
+                            <p class="text-slate-600">1. Kelompokkan suku sejenis: <span class="math-font">(3x + 2x) + (5 - 2)</span></p>
+                            <p class="text-emerald-700 font-extrabold">2. Hasil akhir: <span class="math-font">5x + 3</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Perkalian & Pembagian -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-extrabold rounded-full">Aturan 2</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-2">Perkalian & Pembagian</h3>
+                        <p class="text-sm text-slate-600 mb-4">Gunakan sifat <strong>distributif</strong> untuk perkalian suku satu dengan suku dua: <span class="math-font font-bold">a(b + c) = ab + ac</span>.</p>
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-sm">
+                            <p class="font-bold text-purple-700">Contoh Perkalian & Pembagian:</p>
+                            <p>• Perkalian: <span class="math-font font-bold">3(2x + 4) = (3 × 2x) + (3 × 4) = 6x + 12</span></p>
+                            <p>• Pembagian: <span class="math-font font-bold">12x² : 4x = (12 : 4)(x² : x) = 3x</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kalkulator Eksplorasi Penjumlahan Aljabar -->
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-3xl p-6 text-white shadow-lg">
+                    <h3 class="text-xl font-bold mb-1"><i class="fa-solid fa-wand-magic-sparkles text-amber-300 mr-2"></i> Simulator Penjumlahan Bentuk Aljabar</h3>
+                    <p class="text-indigo-100 text-sm mb-4">Ubah angka di bawah untuk melihat proses penyederhanaan otomatis!</p>
+                    <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl flex flex-wrap items-center justify-center gap-3 text-lg sm:text-xl font-bold">
+                        <span>(</span>
+                        <input type="number" id="sim-a" value="4" oninput="calcAljabarSim()" class="w-16 px-2 py-2 rounded-xl text-slate-900 text-center font-extrabold">
+                        <span class="math-font">x +</span>
+                        <input type="number" id="sim-b" value="3" oninput="calcAljabarSim()" class="w-16 px-2 py-2 rounded-xl text-slate-900 text-center font-extrabold">
+                        <span>) + (</span>
+                        <input type="number" id="sim-c" value="2" oninput="calcAljabarSim()" class="w-16 px-2 py-2 rounded-xl text-slate-900 text-center font-extrabold">
+                        <span class="math-font">x +</span>
+                        <input type="number" id="sim-d" value="5" oninput="calcAljabarSim()" class="w-16 px-2 py-2 rounded-xl text-slate-900 text-center font-extrabold">
+                        <span>)</span>
+                    </div>
+                    <div id="sim-result-box" class="mt-4 bg-white text-slate-800 p-4 rounded-2xl text-center font-bold text-base sm:text-lg">
+                        Langkah: (4 + 2)<span class="math-font">x</span> + (3 + 5) = <span class="text-indigo-700 text-2xl font-extrabold">6<span class="math-font">x</span> + 8</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. HALAMAN GAME EDUKASI (1 PLAYER & 2 PLAYER PID SPLIT-SCREEN)
+        ===================================================================== -->
+        <section id="sec-game" class="tab-section hidden animate-pop space-y-6">
+            <!-- Header & Pemilih Mode (1P vs 2P PID) -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-indigo-950 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i> Arena Game Aljabar
+                    </h2>
+                    <p class="text-sm text-slate-500">Pilih mode bermain: Mandiri (1 Player) atau Duel Papan Interaktif Digital (2 Player)!</p>
+                </div>
+
+                <!-- Switch Mode 1P / 2P -->
+                <div class="flex bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-200 w-full md:w-auto">
+                    <button onclick="setGameMode(1)" id="mode-btn-1"
+                        class="flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow">
+                        <i class="fa-solid fa-user"></i> 1 Player (Solo)
+                    </button>
+                    <button onclick="setGameMode(2)" id="mode-btn-2"
+                        class="flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-indigo-700">
+                        <i class="fa-solid fa-users"></i> 2 Player (Layar PID)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Pilihan 4 Mini-Game -->
+            <div id="game-lobby" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Game 1: Adu Cepat -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-amber-200 flex flex-col justify-between hover:border-amber-400 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-xs font-extrabold rounded-full">Kecepatan Hitung</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-1">Adu Cepat Aljabar</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Selesaikan operasi aljabar secepat kilat! Di mode 2 Player, layar terbagi kiri & kanan untuk tarik tambang skor!
+                        </p>
+                    </div>
+                    <button onclick="startGame('aducepat')" class="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                        Mainkan <i class="fa-solid fa-play ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Game 2: Tebak Gambar -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-emerald-200 flex flex-col justify-between hover:border-emerald-400 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-extrabold rounded-full">Visual Kontekstual</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-1">Tebak Gambar Aljabar</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Amati ilustrasi keranjang buah, kotak pensil, atau kantong kelereng lalu pilih bentuk aljabar yang tepat!
+                        </p>
+                    </div>
+                    <button onclick="startGame('tebakgambar')" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                        Mainkan <i class="fa-solid fa-play ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Game 3: Susun Puzzle -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-purple-200 flex flex-col justify-between hover:border-purple-400 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <span class="px-2.5 py-0.5 bg-purple-100 text-purple-800 text-xs font-extrabold rounded-full">Logika & Pasangan</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-1">Susun Puzzle Aljabar</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Pasangkan kartu soal dengan kartu jawabannya untuk membuka potongan gambar misteri matematika!
+                        </p>
+                    </div>
+                    <button onclick="startGame('puzzle')" class="w-full py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                        Mainkan <i class="fa-solid fa-play ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Game 4: Tangkap Suku Sejenis -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-cyan-200 flex flex-col justify-between hover:border-cyan-400 transition">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <span class="px-2.5 py-0.5 bg-cyan-100 text-cyan-800 text-xs font-extrabold rounded-full">Ketelitian</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-1">Tangkap Suku Sejenis</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                            Sentuh semua balon suku yang sejenis dengan target di layar secepat mungkin sebelum waktu habis!
+                        </p>
+                    </div>
+                    <button onclick="startGame('sukusejenis')" class="w-full py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-display font-bold rounded-2xl btn-3d cursor-pointer">
+                        Mainkan <i class="fa-solid fa-play ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AREA STAGE GAME AKTIF -->
+            <div id="game-stage" class="hidden bg-white rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-indigo-200">
+                <!-- Top Bar Stage -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-slate-100">
+                    <button onclick="exitGame()" class="px-4 py-2.5 bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 font-bold rounded-xl flex items-center gap-2 cursor-pointer transition">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Game
+                    </button>
+                    <div class="text-center">
+                        <h3 id="stage-game-title" class="text-xl font-bold text-indigo-950">Judul Game</h3>
+                        <span id="stage-mode-badge" class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Mode 1 Player</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-amber-100 text-amber-900 px-4 py-2 rounded-xl font-extrabold">
+                        <i class="fa-solid fa-stopwatch text-amber-600"></i>
+                        <span id="stage-timer">60</span>d
+                    </div>
+                </div>
+
+                <!-- Tug-of-War Progress Bar (Khusus Mode 2 Player) -->
+                <div id="p2-tug-bar-wrapper" class="hidden mb-5">
+                    <div class="flex justify-between text-xs sm:text-sm font-extrabold mb-1">
+                        <span class="text-blue-600"><i class="fa-solid fa-user mr-1"></i> PLAYER 1 (Kiri): <span id="p1-score-label">0</span></span>
+                        <span class="text-rose-600">PLAYER 2 (Kanan): <span id="p2-score-label">0</span> <i class="fa-solid fa-user ml-1"></i></span>
+                    </div>
+                    <div class="w-full h-5 bg-rose-500 rounded-full overflow-hidden flex shadow-inner border-2 border-slate-200">
+                        <div id="tug-progress-p1" class="bg-blue-600 h-full transition-all duration-300" style="width: 50%;"></div>
+                    </div>
+                </div>
+
+                <!-- Kontainer Dinamis Isi Permainan -->
+                <div id="game-board-container" class="min-h-[340px]">
+                    <!-- Diisi oleh JavaScript sesuai game & mode -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. HALAMAN SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+        ===================================================================== -->
+        <section id="sec-latihan" class="tab-section hidden animate-pop space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-extrabold rounded-full">Evaluasi Mandiri</span>
+                    <h2 class="text-2xl font-bold text-indigo-950 mt-1">Latihan Soal Bentuk Aljabar</h2>
+                    <p class="text-sm text-slate-500">Kerjakan 10 soal Pilihan Ganda dan 5 soal Isian Singkat di bawah ini dengan teliti.</p>
+                </div>
+                <div class="bg-indigo-50 px-4 py-3 rounded-2xl border border-indigo-200 text-right">
+                    <p class="text-xs text-slate-500 font-bold">Peserta Ujian:</p>
+                    <p class="text-sm font-extrabold text-indigo-900"><span id="quiz-student-info">-</span></p>
+                </div>
+            </div>
+
+            <!-- Hasil Evaluasi (Muncul Setelah Submit) -->
+            <div id="quiz-result-panel" class="hidden bg-gradient-to-br from-indigo-900 to-purple-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-400 animate-pop">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="px-3 py-1 bg-amber-400 text-slate-950 text-xs font-extrabold rounded-full uppercase">Hasil Evaluasi Belajar</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold mt-2" id="res-student-name">Nama Siswa</h3>
+                        <p class="text-indigo-200 text-sm mb-4" id="res-student-absen">Nomor Absen: -</p>
+                        <p id="res-feedback-msg" class="text-base sm:text-lg font-semibold text-amber-200">Luar biasa! Terus pertahankan prestasimu!</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white text-slate-900 rounded-3xl p-5 text-center min-w-[140px] shadow-xl">
+                            <span class="text-xs font-extrabold uppercase text-slate-400 block">Nilai Akhir</span>
+                            <span id="res-score" class="text-5xl font-extrabold text-indigo-600">100</span>
+                        </div>
+                        <div class="space-y-2 text-sm font-bold">
+                            <div class="bg-emerald-500/20 border border-emerald-400 px-4 py-2 rounded-xl text-emerald-300">
+                                <i class="fa-solid fa-check mr-1"></i> Benar: <span id="res-correct">0</span> / 15
+                            </div>
+                            <div class="bg-rose-500/20 border border-rose-400 px-4 py-2 rounded-xl text-rose-300">
+                                <i class="fa-solid fa-xmark mr-1"></i> Salah: <span id="res-wrong">0</span> / 15
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/20 flex flex-wrap gap-3 justify-end">
+                    <button onclick="resetQuiz()" class="px-5 py-3 bg-white text-indigo-950 font-bold rounded-2xl btn-3d cursor-pointer">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Soal -->
+            <form id="quiz-form" onsubmit="submitQuiz(event)" class="space-y-8">
+                <!-- Bagian A: 10 Pilihan Ganda -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center">A</span>
+                        <h3 class="text-xl font-bold text-slate-800">Soal Pilihan Ganda (10 Soal)</h3>
+                    </div>
+                    <div id="pg-questions-container" class="space-y-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Bagian B: 5 Isian Singkat -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center">B</span>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Soal Isian Singkat (5 Soal)</h3>
+                            <p class="text-xs text-slate-500">Tuliskan jawaban singkat saja (contoh: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">5x + 3</code> atau <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold">12</code>).</p>
+                        </div>
+                    </div>
+                    <div id="isian-questions-container" class="space-y-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Submit -->
+                <div id="quiz-submit-wrapper" class="bg-white p-6 rounded-3xl shadow-md border-2 border-indigo-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-slate-600 font-semibold">Pastikan semua soal Bagian A dan Bagian B sudah dijawab sebelum mengumpulkan.</p>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display text-lg font-bold rounded-2xl btn-3d cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Kumpulkan & Cek Nilai
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =====================================================================
+             5. HALAMAN REFLEKSI PEMBELAJARAN
+        ===================================================================== -->
+        <section id="sec-refleksi" class="tab-section hidden animate-pop space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-indigo-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-indigo-950">Refleksi Diri Pembelajaran Aljabar</h2>
+                        <p class="text-sm text-slate-500">Ceritakan pengalaman belajarmu hari ini untuk disampaikan kepada Ibu <strong>Riana Ulfah, S.Pd.</strong></p>
+                    </div>
+                </div>
+
+                <form id="reflection-form" onsubmit="submitReflection(event)" class="space-y-6">
+                    <!-- 1. Emotikon Pemahaman -->
+                    <div>
+                        <label class="block font-bold text-slate-800 mb-3">1. Bagaimana perasaan dan tingkat pemahamanmu setelah belajar Bentuk Aljabar hari ini?</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mood" value="Sangat Paham & Senang 😄" class="peer hidden" required>
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition hover:bg-slate-50">
+                                    <div class="text-4xl mb-2">😄</div>
+                                    <p class="font-extrabold text-slate-800">Sangat Paham</p>
+                                    <p class="text-xs text-slate-500">Materi mudah & menyenangkan!</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mood" value="Cukup Paham 🙂" class="peer hidden">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 text-center transition hover:bg-slate-50">
+                                    <div class="text-4xl mb-2">🙂</div>
+                                    <p class="font-extrabold text-slate-800">Cukup Paham</p>
+                                    <p class="text-xs text-slate-500">Perlu sedikit latihan lagi</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="mood" value="Masih Bingung 🤔" class="peer hidden">
+                                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center transition hover:bg-slate-50">
+                                    <div class="text-4xl mb-2">🤔</div>
+                                    <p class="font-extrabold text-slate-800">Masih Bingung</p>
+                                    <p class="text-xs text-slate-500">Butuh bimbingan tambahan</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Checklist Sub-materi yang dikuasai -->
+                    <div>
+                        <label class="block font-bold text-slate-800 mb-3">2. Bagian materi mana saja yang sudah kamu kuasai dengan baik? (Boleh pilih lebih dari satu)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:bg-indigo-50 cursor-pointer">
+                                <input type="checkbox" name="mastered" value="Mengenal Variabel, Koefisien & Konstanta" class="w-5 h-5 accent-indigo-600">
+                                <span class="font-bold text-sm text-slate-700">Mengenal Variabel, Koefisien & Konstanta</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:bg-indigo-50 cursor-pointer">
+                                <input type="checkbox" name="mastered" value="Membedakan Suku Sejenis & Tidak Sejenis" class="w-5 h-5 accent-indigo-600">
+                                <span class="font-bold text-sm text-slate-700">Membedakan Suku Sejenis & Tidak Sejenis</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:bg-indigo-50 cursor-pointer">
+                                <input type="checkbox" name="mastered" value="Penjumlahan & Pengurangan Aljabar" class="w-5 h-5 accent-indigo-600">
+                                <span class="font-bold text-sm text-slate-700">Penjumlahan & Pengurangan Aljabar</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:bg-indigo-50 cursor-pointer">
+                                <input type="checkbox" name="mastered" value="Perkalian & Pembagian Aljabar" class="w-5 h-5 accent-indigo-600">
+                                <span class="font-bold text-sm text-slate-700">Perkalian & Pembagian Aljabar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Isian Refleksi -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="ref-learned" class="block font-bold text-slate-800 mb-2">3. Hal baru / paling menarik apa yang kamu pelajari hari ini?</label>
+                            <textarea id="ref-learned" rows="3" required placeholder="Tuliskan pendapatmu di sini..."
+                                class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label for="ref-question" class="block font-bold text-slate-800 mb-2">4. Bagian mana yang masih sulit atau ingin ditanyakan ke Bu Riana?</label>
+                            <textarea id="ref-question" rows="3" placeholder="Tuliskan pertanyaan atau pesanmu (opsional)..."
+                                class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="px-8 py-4 bg-gradient-to-r from-pink-500 to-indigo-600 hover:from-pink-600 hover:to-indigo-700 text-white font-display text-lg font-bold rounded-2xl btn-3d cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles"></i> Simpan & Tampilkan Kartu Refleksi
+                    </button>
+                </form>
+
+                <!-- Kartu Ringkasan Refleksi (Printable / Screenshot Ready) -->
+                <div id="reflection-summary-card" class="hidden mt-8 pt-8 border-t-2 border-dashed border-slate-200 animate-pop">
+                    <div id="printable-area" class="bg-gradient-to-br from-indigo-50 via-white to-pink-50 rounded-3xl p-6 sm:p-8 border-4 border-indigo-300 shadow-lg max-w-2xl mx-auto">
+                        <div class="flex items-center justify-between border-b-2 border-indigo-100 pb-4 mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase text-indigo-500">Kartu Refleksi Siswa</span>
+                                <h3 class="text-xl font-bold text-slate-900">Matematika Kelas 7 • Bentuk Aljabar</h3>
+                            </div>
+                            <div class="text-right text-xs text-slate-500 font-bold">
+                                <p>Guru: Riana Ulfah, S.Pd.</p>
+                                <p id="card-ref-date">-</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 bg-white p-4 rounded-2xl border border-indigo-100 mb-4 text-sm">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Nama Siswa</span>
+                                <strong id="card-ref-name" class="text-indigo-950 text-base">-</strong>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Nomor Absen</span>
+                                <strong id="card-ref-absen" class="text-indigo-950 text-base">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-slate-500 block text-xs">Tingkat Pemahaman:</span>
+                                <span id="card-ref-mood" class="font-extrabold text-base text-indigo-700">-</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-slate-500 block text-xs">Materi yang Dikuasai:</span>
+                                <span id="card-ref-mastered" class="font-bold text-slate-800">-</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-slate-500 block text-xs">Hal Menarik yang Dipelajari:</span>
+                                <p id="card-ref-learned" class="text-slate-800 italic mt-1">-</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <span class="font-bold text-slate-500 block text-xs">Pesan / Pertanyaan untuk Bu Riana Ulfah:</span>
+                                <p id="card-ref-question" class="text-slate-800 mt-1">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4 flex justify-center gap-3">
+                        <button onclick="window.print()" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl shadow hover:bg-indigo-700 cursor-pointer text-sm">
+                            <i class="fa-solid fa-print mr-1"></i> Cetak / Simpan PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL KONFIRMASI LOGOUT / GANTI SISWA ==================== -->
+    <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop">
+            <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto mb-3">
+                <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-1">Ganti Identitas Siswa?</h3>
+            <p class="text-sm text-slate-500 mb-5">Sesi saat ini akan ditutup agar siswa berikutnya dapat memasukkan Nama dan Nomor Absen.</p>
+            <div class="flex gap-3">
+                <button onclick="closeLogoutConfirm()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 cursor-pointer">Batal</button>
+                <button onclick="confirmLogout()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 font-bold text-white cursor-pointer">Ya, Ganti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-10">
+        <p>Media Pembelajaran Interaktif (MPI) Matematika Kelas VII Semester 1 • Materi Bentuk Aljabar</p>
+        <p class="font-bold text-indigo-600 mt-0.5">Dikembangkan untuk Pembelajaran Digital oleh Riana Ulfah, S.Pd.</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /* =====================================================================
+           1. AUDIO SINTETIS (WEB AUDIO API - BEBAS FILE EKSTERNAL)
+        ===================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                    });
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                }
+            } catch (e) {}
+        }
+
+        /* =====================================================================
+           2. MANAJEMEN SESI LOGIN SISWA & NAVIGASI SPA
+        ===================================================================== */
+        let currentUser = { name: '', absen: '' };
+
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const absenInput = document.getElementById('student-absen').value.trim();
+            const errBox = document.getElementById('login-error');
+
+            if (!nameInput || !absenInput) {
+                errBox.classList.remove('hidden');
+                playTone('wrong');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentUser = {
+                name: nameInput,
+                absen: absenInput.padStart(2, '0')
+            };
+
+            // Update tampilan identitas di seluruh halaman
+            document.getElementById('header-name').textContent = currentUser.name;
+            document.getElementById('header-absen').textContent = currentUser.absen;
+            document.getElementById('welcome-student-name').textContent = `${currentUser.name} (Absen ${currentUser.absen})`;
+            document.getElementById('quiz-student-info').textContent = `${currentUser.name} • No. Absen ${currentUser.absen}`;
+
+            document.getElementById('login-modal').classList.add('hidden');
+            playTone('correct');
+        });
+
+        function openLogoutConfirm() {
+            playTone('click');
+            document.getElementById('logout-modal').classList.remove('hidden');
+        }
+
+        function closeLogoutConfirm() {
+            playTone('click');
+            document.getElementById('logout-modal').classList.add('hidden');
+        }
+
+        function confirmLogout() {
+            playTone('click');
+            document.getElementById('logout-modal').classList.add('hidden');
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-absen').value = '';
+            document.getElementById('login-modal').classList.remove('hidden');
+            exitGame();
+        }
+
+        function switchTab(tabId) {
+            playTone('click');
+            // Sembunyikan semua section
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // Reset style tombol nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow');
+                btn.classList.add('hover:bg-indigo-500', 'text-indigo-100');
+            });
+
+            // Aktifkan tab terpilih
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow');
+            activeBtn.classList.remove('hover:bg-indigo-500', 'text-indigo-100');
+
+            if (tabId !== 'game') {
+                exitGame();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           3. LOGIKA HALAMAN MATERI INTERAKTIF
+        ===================================================================== */
+        function switchMateriSub(num) {
+            playTone('click');
+            document.querySelectorAll('.materi-sub').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.msub-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            document.getElementById('materi-content-' + num).classList.remove('hidden');
+            const activeBtn = document.getElementById('msub-' + num);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        }
+
+        // Visual Kontekstual Kotak Apel
+        let visBox = 2;
+        let visApple = 3;
+
+        function updateVisualAljabar(type, delta) {
+            playTone('click');
+            if (type === 'box') {
+                visBox = Math.max(1, Math.min(6, visBox + delta));
+            } else {
+                visApple = Math.max(0, Math.min(8, visApple + delta));
+            }
+            renderVisualAljabar();
+        }
+
+        function renderVisualAljabar() {
+            document.getElementById('vis-box-count').textContent = visBox;
+            document.getElementById('vis-apple-count').textContent = visApple;
+
+            const container = document.getElementById('vis-canvas-items');
+            let html = '';
+            for (let i = 0; i < visBox; i++) {
+                html += `<div class="px-3 py-2 bg-amber-500 text-white rounded-xl font-bold text-sm shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-box"></i> <span>x</span>
+                         </div>`;
+            }
+            for (let j = 0; j < visApple; j++) {
+                html += `<span class="text-2xl" title="1 Apel">🍎</span>`;
+            }
+            container.innerHTML = html;
+
+            const boxStr = visBox === 1 ? '<span class="math-font">x</span>' : `${visBox}<span class="math-font">x</span>`;
+            const expr = visApple === 0 ? boxStr : `${boxStr} + ${visApple}`;
+            document.getElementById('vis-algebra-expr').innerHTML = expr;
+            document.getElementById('vis-algebra-desc').innerHTML =
+                `Artinya: <strong>${visBox}</strong> kotak berisi <em>x</em> apel ditambah <strong>${visApple}</strong> buah apel satuan.`;
+        }
+
+        // Bedah Unsur Aljabar
+        function showUnsurDetail(type) {
+            playTone('click');
+            const box = document.getElementById('unsur-detail-box');
+            const data = {
+                koefisien: {
+                    title: '1. Koefisien (Angka 5)',
+                    color: 'border-amber-400 bg-amber-50',
+                    desc: 'Koefisien adalah bilangan yang berada di depan variabel (mengalikan variabel). Pada suku <strong>5x</strong>, koefisien dari x adalah <strong>5</strong>.'
+                },
+                variabel: {
+                    title: '2. Variabel (Huruf x)',
+                    color: 'border-cyan-400 bg-cyan-50',
+                    desc: 'Variabel (peubah) adalah lambang pengganti suatu bilangan yang belum diketahui nilainya dengan jelas, biasanya dilambangkan dengan huruf kecil seperti <strong>x, y, z, a, b</strong>.'
+                },
+                konstanta: {
+                    title: '3. Konstanta (Angka 7)',
+                    color: 'border-emerald-400 bg-emerald-50',
+                    desc: 'Konstanta adalah suku dari suatu bentuk aljabar yang berupa bilangan tetap dan <strong>tidak memuat variabel</strong> sama sekali. Pada 5x + 7, konstantanya adalah <strong>7</strong>.'
+                },
+                suku: {
+                    title: '4. Suku (5x dan 7)',
+                    color: 'border-purple-400 bg-purple-50',
+                    desc: 'Suku adalah variabel beserta koefisiennya atau konstanta pada bentuk aljabar yang dipisahkan oleh operasi jumlah (+) atau selisih (-). Bentuk <strong>5x + 7</strong> memiliki <strong>2 suku</strong> (disebut binom).'
+                }
+            };
+            const item = data[type];
+            box.className = `p-5 rounded-2xl border-2 transition ${item.color}`;
+            box.innerHTML = `<h4 class="font-bold text-lg text-slate-900 mb-1">${item.title}</h4><p class="text-sm text-slate-700 leading-relaxed">${item.desc}</p>`;
+        }
+
+        // Lab Suku Sejenis
+        const labTerms = [
+            { text: '7x', isLike: true },
+            { text: '4y', isLike: false },
+            { text: '-2x', isLike: true },
+            { text: '4x²', isLike: false },
+            { text: 'x', isLike: true },
+            { text: '9', isLike: false },
+            { text: '10x', isLike: true },
+            { text: '3xy', isLike: false }
+        ];
+
+        function initLabSuku() {
+            const container = document.getElementById('lab-suku-container');
+            container.innerHTML = labTerms.map((t, idx) => `
+                <button id="lab-btn-${idx}" onclick="checkLabSuku(${idx})"
+                    class="px-5 py-3 rounded-2xl bg-white border-2 border-indigo-200 font-bold text-lg math-font shadow-sm hover:scale-105 transition cursor-pointer">
+                    ${t.text}
+                </button>
+            `).join('');
+            document.getElementById('lab-suku-feedback').textContent = 'Sentuh kartu suku yang memiliki variabel x berpangkat 1!';
+        }
+
+        function checkLabSuku(idx) {
+            const item = labTerms[idx];
+            const btn = document.getElementById('lab-btn-' + idx);
+            const fb = document.getElementById('lab-suku-feedback');
+
+            if (item.isLike) {
+                playTone('correct');
+                btn.className = 'px-5 py-3 rounded-2xl bg-emerald-500 text-white border-2 border-emerald-600 font-bold text-lg math-font shadow';
+                fb.innerHTML = `<span class="text-emerald-700">✅ Tepat! <strong>${item.text}</strong> sejenis dengan <strong>4x</strong> karena variabelnya sama-sama x!</span>`;
+            } else {
+                playTone('wrong');
+                btn.className = 'px-5 py-3 rounded-2xl bg-rose-500 text-white border-2 border-rose-600 font-bold text-lg math-font shadow';
+                fb.innerHTML = `<span class="text-rose-700">❌ Kurang tepat! <strong>${item.text}</strong> tidak sejenis dengan <strong>4x</strong>.</span>`;
+            }
+        }
+
+        function resetLabSuku() {
+            playTone('click');
+            initLabSuku();
+        }
+
+        // Simulator Penjumlahan Aljabar
+        function calcAljabarSim() {
+            const a = parseInt(document.getElementById('sim-a').value) || 0;
+            const b = parseInt(document.getElementById('sim-b').value) || 0;
+            const c = parseInt(document.getElementById('sim-c').value) || 0;
+            const d = parseInt(document.getElementById('sim-d').value) || 0;
+
+            const sumX = a + c;
+            const sumConst = b + d;
+            const sign = sumConst >= 0 ? `+ ${sumConst}` : `- ${Math.abs(sumConst)}`;
+
+            document.getElementById('sim-result-box').innerHTML =
+                `Langkah: (${a} + ${c})<span class="math-font">x</span> + (${b} + ${d}) = <span class="text-indigo-700 text-2xl font-extrabold">${sumX}<span class="math-font">x</span> ${sign}</span>`;
+        }
+
+        /* =====================================================================
+           4. ARENA GAME EDUKASI (1 PLAYER & 2 PLAYER SPLIT-SCREEN PID)
+        ===================================================================== */
+        let gameMode = 1; // 1 = Solo, 2 = 2 Player Split-Screen
+        let activeGameType = null;
+        let gameTimerInterval = null;
+        let timeLeft = 60;
+        let p1Score = 0;
+        let p2Score = 0;
+
+        // Bank Soal Game
+        const fastQuestions = [
+            { q: '3x + 4x = ...', opts: ['7x', '12x', '7x²'], ans: '7x' },
+            { q: '9a - 5a = ...', opts: ['4a', '14a', '4'], ans: '4a' },
+            { q: '2(3x + 1) = ...', opts: ['6x + 2', '6x + 1', '5x + 3'], ans: '6x + 2' },
+            { q: '5y + 2y - y = ...', opts: ['6y', '7y', '8y'], ans: '6y' },
+            { q: '10p : 2 = ...', opts: ['5p', '8p', '20p'], ans: '5p' },
+            { q: 'Koefisien x pada 8x - 3', opts: ['8', '-3', 'x'], ans: '8' },
+            { q: 'Konstanta dari 4m + 9', opts: ['9', '4', 'm'], ans: '9' },
+            { q: '4(2a - 3) = ...', opts: ['8a - 12', '8a - 3', '6a - 12'], ans: '8a - 12' },
+            { q: '6x + 3 + 2x = ...', opts: ['8x + 3', '11x', '8x + 5'], ans: '8x + 3' },
+            { q: '15y² : 3y = ...', opts: ['5y', '5y²', '12y'], ans: '5y' }
+        ];
+
+        const imageQuestions = [
+            { visual: '📦 📦 📦 + 🍎 🍎', desc: '3 kotak apel (x) dan 2 apel', opts: ['3x + 2', '2x + 3', '5x'], ans: '3x + 2' },
+            { visual: '🎒 🎒 + ✏️ ✏️ ✏️ ✏️', desc: '2 tas pensil (p) dan 4 pensil', opts: ['2p + 4', '4p + 2', '6p'], ans: '2p + 4' },
+            { visual: '🧺 🧺 🧺 🧺 + 🍊', desc: '4 keranjang jeruk (y) dan 1 jeruk', opts: ['4y + 1', 'y + 4', '5y'], ans: '4y + 1' },
+            { visual: '📦 📦 + 🎒 🎒 🎒', desc: '2 kotak (x) dan 3 tas (y)', opts: ['2x + 3y', '5xy', '3x + 2y'], ans: '2x + 3y' },
+            { visual: '🍬🍬🍬🍬🍬 - 🍬🍬', desc: '5 permen (k) dikurangi 2 permen (k)', opts: ['3k', '7k', '3'], ans: '3k' },
+            { visual: '🎁 🎁 🎁 🎁 🎁', desc: '5 kado misteri bernilai m', opts: ['5m', 'm + 5', '5'], ans: '5m' }
+        ];
+
+        const puzzlePairs = [
+            { q: '2x + 5x', a: '7x' },
+            { q: '3(x + 4)', a: '3x + 12' },
+            { q: '10a - 4a', a: '6a' },
+            { q: '12y : 3', a: '4y' },
+            { q: '2(4m - 1)', a: '8m - 2' },
+            { q: 'x + x + x', a: '3x' }
+        ];
+
+        function setGameMode(mode) {
+            playTone('click');
+            gameMode = mode;
+            const b1 = document.getElementById('mode-btn-1');
+            const b2 = document.getElementById('mode-btn-2');
+            if (mode === 1) {
+                b1.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-indigo-600 text-white shadow';
+                b2.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-indigo-700';
+            } else {
+                b2.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-rose-600 text-white shadow';
+                b1.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-indigo-700';
+            }
+        }
+
+        function startGame(type) {
+            playTone('click');
+            activeGameType = type;
+            p1Score = 0;
+            p2Score = 0;
+            timeLeft = 60;
+
+            document.getElementById('game-lobby').classList.add('hidden');
+            document.getElementById('game-stage').classList.remove('hidden');
+            document.getElementById('stage-timer').textContent = timeLeft;
+
+            const titles = {
+                aducepat: '⚡ Adu Cepat Aljabar',
+                tebakgambar: '🖼️ Tebak Gambar Kontekstual',
+                puzzle: '🧩 Susun Puzzle Aljabar',
+                sukusejenis: '🎯 Tangkap Suku Sejenis'
+            };
+            document.getElementById('stage-game-title').textContent = titles[type];
+            document.getElementById('stage-mode-badge').textContent = gameMode === 1
+                ? `Mode 1 Player (${currentUser.name || 'Siswa'})`
+                : 'Mode 2 Player (Duel Layar PID: Kiri vs Kanan)';
+
+            const tugWrapper = document.getElementById('p2-tug-bar-wrapper');
+            if (gameMode === 2) {
+                tugWrapper.classList.remove('hidden');
+                updateTugBar();
+            } else {
+                tugWrapper.classList.add('hidden');
+            }
+
+            // Mulai Timer
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('stage-timer').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+
+            // Render game sesuai jenis
+            if (type === 'aducepat') renderAduCepat();
+            else if (type === 'tebakgambar') renderTebakGambar();
+            else if (type === 'puzzle') renderPuzzleGame();
+            else if (type === 'sukusejenis') renderSukuGame();
+        }
+
+        function exitGame() {
+            clearInterval(gameTimerInterval);
+            activeGameType = null;
+            document.getElementById('game-stage').classList.add('hidden');
+            document.getElementById('game-lobby').classList.remove('hidden');
+        }
+
+        function updateTugBar() {
+            document.getElementById('p1-score-label').textContent = p1Score;
+            document.getElementById('p2-score-label').textContent = p2Score;
+            const total = p1Score + p2Score;
+            let p1Percent = 50;
+            if (total > 0) {
+                p1Percent = Math.max(10, Math.min(90, Math.round((p1Score / total) * 100)));
+            }
+            document.getElementById('tug-progress-p1').style.width = p1Percent + '%';
+        }
+
+        function endGame() {
+            clearInterval(gameTimerInterval);
+            playTone('win');
+            const board = document.getElementById('game-board-container');
+
+            if (gameMode === 1) {
+                board.innerHTML = `
+                    <div class="text-center py-10 space-y-4 animate-pop">
+                        <div class="text-6xl">🏆</div>
+                        <h3 class="text-3xl font-bold text-indigo-950">Permainan Selesai!</h3>
+                        <p class="text-slate-600">Hebat, <strong>${currentUser.name || 'Siswa'}</strong>! Skor akhirmu adalah:</p>
+                        <div class="inline-block px-8 py-4 bg-amber-100 border-4 border-amber-400 rounded-3xl text-5xl font-extrabold text-amber-800">
+                            ${p1Score} Poin
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="startGame('${activeGameType}')" class="px-6 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl btn-3d cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                let winnerText = 'Seri! Kedua Pemain Sama Kuat 🤝';
+                if (p1Score > p2Score) winnerText = '🎉 PLAYER 1 (KIRI) MENANG!';
+                else if (p2Score > p1Score) winnerText = '🎉 PLAYER 2 (KANAN) MENANG!';
+
+                board.innerHTML = `
+                    <div class="text-center py-8 space-y-4 animate-pop">
+                        <div class="text-6xl">🏅</div>
+                        <h3 class="text-3xl font-extrabold text-indigo-950">${winnerText}</h3>
+                        <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                            <div class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-300">
+                                <p class="font-bold text-blue-700">Player 1 (Kiri)</p>
+                                <p class="text-4xl font-extrabold text-blue-900">${p1Score}</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
+                                <p class="font-bold text-rose-700">Player 2 (Kanan)</p>
+                                <p class="text-4xl font-extrabold text-rose-900">${p2Score}</p>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="startGame('${activeGameType}')" class="px-6 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl btn-3d cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Duel Ulang!
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* --- MINI GAME 1: ADU CEPAT ALJABAR --- */
+        let p1CurrentQ = null;
+        let p2CurrentQ = null;
+
+        function getRandomFastQ() {
+            const item = fastQuestions[Math.floor(Math.random() * fastQuestions.length)];
+            const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+            return { ...item, shuffled };
+        }
+
+        function renderAduCepat() {
+            const board = document.getElementById('game-board-container');
+            if (gameMode === 1) {
+                p1CurrentQ = getRandomFastQ();
+                board.innerHTML = `
+                    <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+                        <div class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-800 rounded-full font-extrabold">
+                            Skor Kamu: <span id="solo-score">${p1Score}</span>
+                        </div>
+                        <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-lg">
+                            <p class="text-xs text-amber-300 uppercase font-bold mb-2">Sederhanakan Bentuk Aljabar:</p>
+                            <div class="text-4xl sm:text-5xl font-extrabold tracking-wide">${p1CurrentQ.q}</div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${p1CurrentQ.shuffled.map(opt => `
+                                <button onclick="answerAduCepat(1, '${opt}')"
+                                    class="py-5 px-4 bg-amber-400 hover:bg-amber-300 text-slate-950 text-2xl font-extrabold rounded-2xl btn-3d cursor-pointer">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Split Screen 2 Player PID
+                p1CurrentQ = getRandomFastQ();
+                p2CurrentQ = getRandomFastQ();
+                board.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- PANEL PLAYER 1 (KIRI) -->
+                        <div id="p1-panel" class="bg-blue-50 border-4 border-blue-400 rounded-3xl p-5 text-center space-y-4">
+                            <span class="px-3 py-1 bg-blue-600 text-white text-xs font-extrabold rounded-full">PLAYER 1 (Sentuh Kiri)</span>
+                            <div class="bg-white p-5 rounded-2xl shadow text-3xl font-extrabold text-blue-950">${p1CurrentQ.q}</div>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${p1CurrentQ.shuffled.map(opt => `
+                                    <button onclick="answerAduCepat(1, '${opt}')"
+                                        class="py-4 bg-blue-600 hover:bg-blue-500 text-white text-xl font-extrabold rounded-2xl btn-3d cursor-pointer">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- PANEL PLAYER 2 (KANAN) -->
+                        <div id="p2-panel" class="bg-rose-50 border-4 border-rose-400 rounded-3xl p-5 text-center space-y-4">
+                            <span class="px-3 py-1 bg-rose-600 text-white text-xs font-extrabold rounded-full">PLAYER 2 (Sentuh Kanan)</span>
+                            <div class="bg-white p-5 rounded-2xl shadow text-3xl font-extrabold text-rose-950">${p2CurrentQ.q}</div>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${p2CurrentQ.shuffled.map(opt => `
+                                    <button onclick="answerAduCepat(2, '${opt}')"
+                                        class="py-4 bg-rose-600 hover:bg-rose-500 text-white text-xl font-extrabold rounded-2xl btn-3d cursor-pointer">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function answerAduCepat(player, chosen) {
+            const targetQ = player === 1 ? p1CurrentQ : p2CurrentQ;
+            if (chosen === targetQ.ans) {
+                playTone('correct');
+                if (player === 1) p1Score += 10;
+                else p2Score += 10;
+            } else {
+                playTone('wrong');
+                if (player === 1) p1Score = Math.max(0, p1Score - 5);
+                else p2Score = Math.max(0, p2Score - 5);
+            }
+
+            if (gameMode === 2) updateTugBar();
+            renderAduCepat();
+        }
+
+        /* --- MINI GAME 2: TEBAK GAMBAR KONTEKSTUAL --- */
+        let p1ImgQ = null;
+        let p2ImgQ = null;
+
+        function getRandomImgQ() {
+            const item = imageQuestions[Math.floor(Math.random() * imageQuestions.length)];
+            const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+            return { ...item, shuffled };
+        }
+
+        function renderTebakGambar() {
+            const board = document.getElementById('game-board-container');
+            if (gameMode === 1) {
+                p1ImgQ = getRandomImgQ();
+                board.innerHTML = `
+                    <div class="max-w-xl mx-auto text-center space-y-5 py-2">
+                        <div class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full font-extrabold">
+                            Skor Kamu: ${p1Score}
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 p-6 rounded-3xl">
+                            <div class="text-4xl sm:text-5xl mb-3 tracking-widest">${p1ImgQ.visual}</div>
+                            <p class="text-sm font-bold text-slate-600">${p1ImgQ.desc}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${p1ImgQ.shuffled.map(opt => `
+                                <button onclick="answerTebakGambar(1, '${opt}')"
+                                    class="py-4 px-4 bg-emerald-500 hover:bg-emerald-400 text-white text-2xl font-extrabold rounded-2xl btn-3d cursor-pointer">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                p1ImgQ = getRandomImgQ();
+                p2ImgQ = getRandomImgQ();
+                board.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl p-4 text-center space-y-3">
+                            <span class="px-3 py-1 bg-blue-600 text-white text-xs font-extrabold rounded-full">PLAYER 1</span>
+                            <div class="bg-white p-4 rounded-2xl">
+                                <div class="text-3xl mb-1">${p1ImgQ.visual}</div>
+                                <p class="text-xs font-bold text-slate-500">${p1ImgQ.desc}</p>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                ${p1ImgQ.shuffled.map(opt => `
+                                    <button onclick="answerTebakGambar(1, '${opt}')"
+                                        class="py-3.5 bg-blue-600 text-white text-xl font-extrabold rounded-xl btn-3d cursor-pointer">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-rose-50 border-4 border-rose-400 rounded-3xl p-4 text-center space-y-3">
+                            <span class="px-3 py-1 bg-rose-600 text-white text-xs font-extrabold rounded-full">PLAYER 2</span>
+                            <div class="bg-white p-4 rounded-2xl">
+                                <div class="text-3xl mb-1">${p2ImgQ.visual}</div>
+                                <p class="text-xs font-bold text-slate-500">${p2ImgQ.desc}</p>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                ${p2ImgQ.shuffled.map(opt => `
+                                    <button onclick="answerTebakGambar(2, '${opt}')"
+                                        class="py-3.5 bg-rose-600 text-white text-xl font-extrabold rounded-xl btn-3d cursor-pointer">
+                                        ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function answerTebakGambar(player, chosen) {
+            const target = player === 1 ? p1ImgQ : p2ImgQ;
+            if (chosen === target.ans) {
+                playTone('correct');
+                if (player === 1) p1Score += 10;
+                else p2Score += 10;
+            } else {
+                playTone('wrong');
+                if (player === 1) p1Score = Math.max(0, p1Score - 5);
+                else p2Score = Math.max(0, p2Score - 5);
+            }
+            if (gameMode === 2) updateTugBar();
+            renderTebakGambar();
+        }
+
+        /* --- MINI GAME 3: SUSUN PUZZLE ALJABAR (COCOKKAN PASANGAN) --- */
+        let puzzleSelectedLeft = null;
+        let puzzleMatchedCount = 0;
+
+        function renderPuzzleGame() {
+            puzzleSelectedLeft = null;
+            puzzleMatchedCount = 0;
+            const board = document.getElementById('game-board-container');
+
+            const leftItems = puzzlePairs.map((p, idx) => ({ id: idx, text: p.q })).sort(() => Math.random() - 0.5);
+            const rightItems = puzzlePairs.map((p, idx) => ({ id: idx, text: p.a })).sort(() => Math.random() - 0.5);
+
+            board.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between bg-purple-50 p-3 rounded-2xl border border-purple-200">
+                        <p class="text-sm font-bold text-purple-900">
+                            <i class="fa-solid fa-hand-pointer mr-1"></i> Sentuh kartu soal di <strong>Kiri</strong>, lalu sentuh pasangan hasilnya di <strong>Kanan</strong>!
+                        </p>
+                        <span class="font-extrabold text-purple-700">Skor: <span id="puzzle-score-txt">${p1Score}</span></span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-3xl mx-auto">
+                        <!-- Kolom Soal -->
+                        <div class="space-y-2.5">
+                            <p class="text-center text-xs font-extrabold uppercase text-slate-400">Bentuk Aljabar</p>
+                            ${leftItems.map(item => `
+                                <button id="puz-l-${item.id}" onclick="selectPuzzleLeft(${item.id})"
+                                    class="w-full py-4 px-3 bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-300 text-indigo-950 font-extrabold text-lg sm:text-xl rounded-2xl transition cursor-pointer">
+                                    ${item.text}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Kolom Jawaban -->
+                        <div class="space-y-2.5">
+                            <p class="text-center text-xs font-extrabold uppercase text-slate-400">Hasil Sederhana</p>
+                            ${rightItems.map(item => `
+                                <button id="puz-r-${item.id}" onclick="selectPuzzleRight(${item.id})"
+                                    class="w-full py-4 px-3 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-950 font-extrabold text-lg sm:text-xl rounded-2xl transition cursor-pointer">
+                                    ${item.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectPuzzleLeft(id) {
+            playTone('click');
+            document.querySelectorAll('[id^="puz-l-"]').forEach(btn => {
+                if (!btn.disabled) btn.classList.remove('ring-4', 'ring-indigo-600', 'bg-indigo-600', 'text-white');
+            });
+            puzzleSelectedLeft = id;
+            const el = document.getElementById('puz-l-' + id);
+            el.classList.add('ring-4', 'ring-indigo-600', 'bg-indigo-600', 'text-white');
+        }
+
+        function selectPuzzleRight(id) {
+            if (puzzleSelectedLeft === null) {
+                playTone('wrong');
+                return;
+            }
+            if (puzzleSelectedLeft === id) {
+                playTone('correct');
+                const lBtn = document.getElementById('puz-l-' + id);
+                const rBtn = document.getElementById('puz-r-' + id);
+                lBtn.disabled = true;
+                rBtn.disabled = true;
+                lBtn.className = 'w-full py-4 px-3 bg-emerald-500 text-white font-extrabold text-lg sm:text-xl rounded-2xl opacity-80';
+                rBtn.className = 'w-full py-4 px-3 bg-emerald-500 text-white font-extrabold text-lg sm:text-xl rounded-2xl opacity-80';
+                puzzleSelectedLeft = null;
+                puzzleMatchedCount++;
+                p1Score += 15;
+                if (gameMode === 2) { p2Score += 10; updateTugBar(); }
+                const sTxt = document.getElementById('puzzle-score-txt');
+                if (sTxt) sTxt.textContent = p1Score;
+
+                if (puzzleMatchedCount === puzzlePairs.length) {
+                    setTimeout(() => renderPuzzleGame(), 700);
+                }
+            } else {
+                playTone('wrong');
+                p1Score = Math.max(0, p1Score - 5);
+                const sTxt = document.getElementById('puzzle-score-txt');
+                if (sTxt) sTxt.textContent = p1Score;
+            }
+        }
+
+        /* --- MINI GAME 4: TANGKAP SUKU SEJENIS --- */
+        const sukuTargets = [
+            { target: '5x', pool: ['2x', '5y', '-3x', '5x²', 'x', '8', '9x', '2xy'], valid: ['2x', '-3x', 'x', '9x'] },
+            { target: '3y²', pool: ['7y²', '3y', '-y²', '3x²', '4y²', '12', '2y²', '3y³'], valid: ['7y²', '-y²', '4y²', '2y²'] },
+            { target: '4ab', pool: ['ab', '4a', '4b', '-6ab', '2ab', '4a²b', '9ab', '10'], valid: ['ab', '-6ab', '2ab', '9ab'] }
+        ];
+        let currentSukuRound = null;
+        let caughtCount = 0;
+
+        function renderSukuGame() {
+            currentSukuRound = sukuTargets[Math.floor(Math.random() * sukuTargets.length)];
+            caughtCount = 0;
+            const shuffledPool = [...currentSukuRound.pool].sort(() => Math.random() - 0.5);
+            const board = document.getElementById('game-board-container');
+
+            board.innerHTML = `
+                <div class="text-center space-y-5 max-w-2xl mx-auto">
+                    <div class="bg-cyan-50 border-2 border-cyan-300 p-4 rounded-3xl flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-cyan-950">Sentuh semua yang SEJENIS dengan:</span>
+                        <span class="px-5 py-2 bg-cyan-600 text-white text-2xl font-extrabold rounded-2xl math-font">${currentSukuRound.target}</span>
+                        <span class="font-extrabold text-cyan-800">Skor: ${p1Score}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        ${shuffledPool.map((term, idx) => `
+                            <button id="balloon-${idx}" onclick="catchBalloon(${idx}, '${term}')"
+                                class="py-6 px-3 rounded-3xl bg-gradient-to-b from-indigo-500 to-purple-600 text-white text-2xl font-extrabold math-font shadow-lg btn-3d cursor-pointer">
+                                ${term}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function catchBalloon(idx, term) {
+            const btn = document.getElementById('balloon-' + idx);
+            if (btn.disabled) return;
+            btn.disabled = true;
+
+            if (currentSukuRound.valid.includes(term)) {
+                playTone('correct');
+                btn.className = 'py-6 px-3 rounded-3xl bg-emerald-500 text-white text-2xl font-extrabold math-font shadow';
+                p1Score += 10;
+                caughtCount++;
+                if (gameMode === 2) { p2Score += 5; updateTugBar(); }
+                if (caughtCount === currentSukuRound.valid.length) {
+                    setTimeout(() => renderSukuGame(), 600);
+                }
+            } else {
+                playTone('wrong');
+                btn.className = 'py-6 px-3 rounded-3xl bg-rose-500 text-white text-2xl font-extrabold math-font opacity-60';
+                p1Score = Math.max(0, p1Score - 5);
+            }
+        }
+
+        /* =====================================================================
+           5. SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+        ===================================================================== */
+        const pgQuestions = [
+            {
+                q: 'Pada bentuk aljabar 7x - 4y + 9, angka -4 disebut sebagai ...',
+                opts: ['Variabel', 'Koefisien dari y', 'Konstanta', 'Suku sejenis'],
+                ans: 1,
+                exp: 'Angka -4 berada tepat di depan variabel y, sehingga -4 adalah koefisien dari y.'
+            },
+            {
+                q: 'Banyaknya suku pada bentuk aljabar 4a² - 3a + 5b - 8 adalah ...',
+                opts: ['2 suku', '3 suku', '4 suku', '5 suku'],
+                ans: 2,
+                exp: 'Suku-sukunya dipisahkan oleh tanda + atau -, yaitu: 4a², -3a, 5b, dan -8 (ada 4 suku).'
+            },
+            {
+                q: 'Pasangan suku-suku berikut yang merupakan suku sejenis adalah ...',
+                opts: ['3x dan 3y', '5a² dan 5a', '-2xy dan 7xy', '4p dan 4'],
+                ans: 2,
+                exp: 'Suku sejenis memiliki variabel dan pangkat yang sama persis, yaitu -2xy dan 7xy.'
+            },
+            {
+                q: 'Bentuk sederhana dari 6x + 5y - 2x + 3y adalah ...',
+                opts: ['4x + 8y', '8x + 8y', '4x + 2y', '12xy'],
+                ans: 0,
+                exp: 'Kelompokkan suku sejenis: (6x - 2x) + (5y + 3y) = 4x + 8y.'
+            },
+            {
+                q: 'Hasil penjumlahan dari (4p + 7) dan (3p - 2) adalah ...',
+                opts: ['7p + 9', '7p + 5', 'p + 5', '12p + 5'],
+                ans: 1,
+                exp: '(4p + 3p) + (7 - 2) = 7p + 5.'
+            },
+            {
+                q: 'Hasil pengurangan (8m + 5) oleh (3m + 2) adalah ...',
+                opts: ['5m + 7', '11m + 7', '5m + 3', '5m - 3'],
+                ans: 2,
+                exp: '(8m - 3m) + (5 - 2) = 5m + 3.'
+            },
+            {
+                q: 'Hasil perkalian bentuk aljabar 4(2x - 5) adalah ...',
+                opts: ['8x - 5', '6x - 20', '8x - 20', '8x + 20'],
+                ans: 2,
+                exp: 'Sifat distributif: (4 × 2x) - (4 × 5) = 8x - 20.'
+            },
+            {
+                q: 'Hasil dari 18a³ : 6a adalah ...',
+                opts: ['3a', '3a²', '12a²', '3a³'],
+                ans: 1,
+                exp: '(18 : 6)(a³ : a) = 3a².'
+            },
+            {
+                q: 'Bu Riana membeli 4 dus spidol dan 3 spidol satuan. Jika setiap dus berisi x spidol, bentuk aljabar total spidol Bu Riana adalah ...',
+                opts: ['3x + 4', '7x', '4x + 3', '4x - 3'],
+                ans: 2,
+                exp: '4 dus berisi x spidol = 4x, ditambah 3 satuan menjadi 4x + 3.'
+            },
+            {
+                q: 'Jika nilai x = 3 dan y = 2, maka nilai dari bentuk aljabar 4x - 2y + 1 adalah ...',
+                opts: ['7', '9', '11', '15'],
+                ans: 1,
+                exp: 'Substitusi: 4(3) - 2(2) + 1 = 12 - 4 + 1 = 9.'
+            }
+        ];
+
+        const isianQuestions = [
+            {
+                q: 'Tentukan konstanta dari bentuk aljabar 9x² - 5x + 12 !',
+                ans: ['12', '+12'],
+                exp: 'Konstanta adalah bilangan yang tidak memiliki variabel, yaitu 12.'
+            },
+            {
+                q: 'Sederhanakan bentuk aljabar: 7a + 4a - 2a = ...',
+                ans: ['9a'],
+                exp: '(7 + 4 - 2)a = 9a.'
+            },
+            {
+                q: 'Tentukan hasil dari: 3(3x + 2) = ...',
+                ans: ['9x+6'],
+                exp: '(3 × 3x) + (3 × 2) = 9x + 6.'
+            },
+            {
+                q: 'Hasil pembagian dari 24y : 4 adalah ...',
+                ans: ['6y'],
+                exp: '24y dibagi 4 menghasilkan 6y.'
+            },
+            {
+                q: 'Sebuah persegi memiliki panjang sisi (2x + 1) cm. Keliling persegi tersebut dalam bentuk aljabar adalah ... cm.',
+                ans: ['8x+4'],
+                exp: 'Keliling persegi = 4 × sisi = 4(2x + 1) = 8x + 4.'
+            }
+        ];
+
+        function renderQuizQuestions() {
+            const pgContainer = document.getElementById('pg-questions-container');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            pgContainer.innerHTML = pgQuestions.map((item, qIdx) => `
+                <div id="pg-card-${qIdx}" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-slate-200">
+                    <p class="font-bold text-slate-800 text-base sm:text-lg mb-4">
+                        <span class="inline-block px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-lg mr-2 text-sm">No. ${qIdx + 1}</span>
+                        ${item.q}
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pg_${qIdx}" value="${oIdx}" class="peer hidden">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 hover:bg-slate-50 flex items-center gap-3 transition">
+                                    <span class="w-8 h-8 rounded-xl bg-slate-100 font-extrabold text-slate-700 flex items-center justify-center text-sm">
+                                        ${letters[oIdx]}
+                                    </span>
+                                    <span class="font-bold text-slate-700 text-sm sm:text-base">${opt}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="pg-exp-${qIdx}" class="hidden mt-4 p-3.5 rounded-2xl text-sm font-semibold"></div>
+                </div>
+            `).join('');
+
+            const isianContainer = document.getElementById('isian-questions-container');
+            isianContainer.innerHTML = isianQuestions.map((item, iIdx) => `
+                <div id="isian-card-${iIdx}" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-slate-200">
+                    <p class="font-bold text-slate-800 text-base sm:text-lg mb-3">
+                        <span class="inline-block px-2.5 py-0.5 bg-purple-100 text-purple-700 rounded-lg mr-2 text-sm">No. ${iIdx + 11}</span>
+                        ${item.q}
+                    </p>
+                    <input type="text" id="isian_input_${iIdx}" placeholder="Ketik jawaban singkatmu di sini..."
+                        class="w-full sm:w-80 px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-purple-600 outline-none font-bold text-base">
+                    <div id="isian-exp-${iIdx}" class="hidden mt-4 p-3.5 rounded-2xl text-sm font-semibold"></div>
+                </div>
+            `).join('');
+        }
+
+        function normalizeMathStr(str) {
+            return str.toLowerCase().replace(/\s+/g, '');
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            let correctCount = 0;
+
+            // Cek 10 PG
+            pgQuestions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="pg_${idx}"]:checked`);
+                const expBox = document.getElementById(`pg-exp-${idx}`);
+                const card = document.getElementById(`pg-card-${idx}`);
+                expBox.classList.remove('hidden');
+
+                if (selected && parseInt(selected.value) === item.ans) {
+                    correctCount++;
+                    card.classList.add('border-emerald-400');
+                    expBox.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    expBox.innerHTML = `✅ <strong>Benar!</strong> ${item.exp}`;
+                } else {
+                    card.classList.add('border-rose-400');
+                    expBox.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+                    expBox.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban benar: <strong>${item.opts[item.ans]}</strong>. <br><span class="font-normal">${item.exp}</span>`;
+                }
+            });
+
+            // Cek 5 Isian
+            isianQuestions.forEach((item, idx) => {
+                const rawVal = document.getElementById(`isian_input_${idx}`).value;
+                const cleanVal = normalizeMathStr(rawVal);
+                const expBox = document.getElementById(`isian-exp-${idx}`);
+                const card = document.getElementById(`isian-card-${idx}`);
+                expBox.classList.remove('hidden');
+
+                if (item.ans.includes(cleanVal)) {
+                    correctCount++;
+                    card.classList.add('border-emerald-400');
+                    expBox.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    expBox.innerHTML = `✅ <strong>Benar!</strong> ${item.exp}`;
+                } else {
+                    card.classList.add('border-rose-400');
+                    expBox.className = 'mt-4 p-3.5 rounded-2xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+                    expBox.innerHTML = `❌ <strong>Kurang Tepat.</strong> Kunci jawaban: <strong>${item.ans[0]}</strong>. <br><span class="font-normal">${item.exp}</span>`;
+                }
+            });
+
+            const finalScore = Math.round((correctCount / 15) * 100);
+            const wrongCount = 15 - correctCount;
+
+            document.getElementById('res-student-name').textContent = currentUser.name || 'Siswa';
+            document.getElementById('res-student-absen').textContent = `Nomor Absen: ${currentUser.absen || '-'}`;
+            document.getElementById('res-score').textContent = finalScore;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+
+            let msg = '';
+            if (finalScore >= 85) msg = '🌟 Istimewa! Kamu sudah sangat menguasai materi Bentuk Aljabar!';
+            else if (finalScore >= 70) msg = '👏 Bagus sekali! Sedikit lagi menuju sempurna, pelajari pembahasan di bawah ya!';
+            else msg = '💪 Tetap semangat! Yuk baca kembali Materi Aljabar dan coba latihan ini lagi.';
+            document.getElementById('res-feedback-msg').textContent = msg;
+
+            document.getElementById('quiz-result-panel').classList.remove('hidden');
+            document.getElementById('quiz-submit-wrapper').classList.add('hidden');
+            playTone(finalScore >= 70 ? 'win' : 'correct');
+
+            document.getElementById('quiz-result-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            playTone('click');
+            document.getElementById('quiz-result-panel').classList.add('hidden');
+            document.getElementById('quiz-submit-wrapper').classList.remove('hidden');
+            renderQuizQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           6. REFLEKSI PEMBELAJARAN
+        ===================================================================== */
+        function submitReflection(e) {
+            e.preventDefault();
+            playTone('win');
+
+            const moodEl = document.querySelector('input[name="mood"]:checked');
+            const moodVal = moodEl ? moodEl.value : '-';
+
+            const checkedMastered = Array.from(document.querySelectorAll('input[name="mastered"]:checked'))
+                .map(cb => cb.value);
+            const masteredText = checkedMastered.length > 0 ? checkedMastered.join(', ') : 'Sedang dalam proses belajar';
+
+            const learnedText = document.getElementById('ref-learned').value.trim();
+            const questionText = document.getElementById('ref-question').value.trim() || 'Tidak ada pertanyaan, sudah cukup jelas Bu Riana!';
+
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            document.getElementById('card-ref-date').textContent = today;
+            document.getElementById('card-ref-name').textContent = currentUser.name || 'Siswa';
+            document.getElementById('card-ref-absen').textContent = currentUser.absen || '-';
+            document.getElementById('card-ref-mood').textContent = moodVal;
+            document.getElementById('card-ref-mastered').textContent = masteredText;
+            document.getElementById('card-ref-learned').textContent = `"${learnedText}"`;
+            document.getElementById('card-ref-question').textContent = questionText;
+
+            const card = document.getElementById('reflection-summary-card');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           7. INISIALISASI AWAL SAAT HALAMAN DIMUAT
+        ===================================================================== */
+        window.onload = function () {
+            renderVisualAljabar();
+            initLabSuku();
+            renderQuizQuestions();
+        };
+    </script>
+</body>
+</html>
